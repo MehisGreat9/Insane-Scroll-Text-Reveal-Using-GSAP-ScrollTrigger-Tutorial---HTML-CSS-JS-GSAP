@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pinned Text Reveal</title>
+  <style>
+  :root{
+      /*========== Font and typography ==========*/
+--fs-hero: clamp(2.5rem, 6vw, 5rem);
+  --fs-h1: clamp(2rem, 5vw, 4rem);
+  --fs-h2: clamp(1.75rem, 4vw, 3rem);
+  --fs-h3: clamp(1.25rem, 3vw, 2.25rem);
+  --fs-body: clamp(1rem, 2vw, 1.25rem);
+  --fs-small: clamp(0.75rem, 1.5vw, 1rem);
+  --fs-button: clamp(0.875rem, 1.75vw, 1.125rem);
+
+      /*========== Colors ==========*/
+      --bg-color: #000;
+    --little-black: #1a1a1a;
+    --text-color: #fff;
+    --accent-color: #a0a0a0;
+
+      --body-color: hsl(0, 0%, 87%);
+  
+  
+      /*========== Box-Shadow ==========*/
+  
+      --box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2), 
+                0px 20px 30px rgba(0, 0, 0, 0.15), 
+                0px 30px 50px rgba(0, 0, 0, 0.1);
+
+      /*========== Link Icon ==========*/
+
+      --icon-size: clamp(1.5rem, 2vw, 2.5rem); /* Icon size scales responsively */       
+      --duration: 1s;
+    --nav-duration: calc(var(--duration) / 2);
+    --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --space: 1rem;
+    --font-size: 1.125rem;
+    --line-height: 1.5;
+  
+  }
+@font-face {
+  font-family: 'GeneralSans-Extralight';
+  src: url('GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Extralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GeneralSans-Bold';
+  src: url('GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+body{
+  font-family: 'GeneralSans-Extralight', sans-serif;
+  font-size: var(--fs-body);
+  line-height: var(--line-height);
+  background: var(--bg-color);
+  color: var(--accent-color);
+  overflow-x: hidden;
+  text-align: center;
+
+}
+
+/* TEXT ANIMATION GSAP */
+.pinned_section{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.text_reveal{
+  font-size: 3rem;
+  margin: 0 auto;
+  max-width: 1025px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+.char{
+  display: inline-block;
+  background: linear-gradient(to right, #6e6e6e 0%, #a0a0a0 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+}
+.spacer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 2rem;
+}
+  </style>
+</head>
+<body>
+
+<!-- TEXT REVEAL GSAP ANIMATION -->
+ <div class="spacer" style="height: 200vh;">
+  scroll to see the text animation
+ </div>
+
+<section class="pinned_section">
+  <div class="text_reveal" id="animatedText">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime eveniet odit.
+  </div>
+</section>
+<div class="spacer" style="height: 200vh;"></div>
+
+
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    
+    const textEl = document.getElementById("animatedText");
+    const text = textEl.innerText.trim();
+    textEl.innerText = '';
+
+    //Split into characters
+    text.split('').forEach(char => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      textEl.appendChild(span);
+    });
+
+    const chars = textEl.querySelectorAll('.char');
+
+    gsap.to(chars, {
+      backgroundSize: '100% 100%',
+      stagger: 0.03,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: textEl,
+        start: 'top center',
+        end: '+=1000',
+        scrub: true,
+        pin: true,
+        markers: false
+      }
+    });
+  </script>
+
+</body>
+</html>
